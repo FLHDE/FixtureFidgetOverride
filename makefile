@@ -1,8 +1,8 @@
 # VC6 makefile
 
-PLUGIN_NAME = Plugin
+PLUGIN_NAME = FixtureFidgetOverride
 
-CPP_FLAGS = /c /O2 /nologo /W3 /WX /LD /MD
+CPP_FLAGS = /c /O2 /GX /nologo /W3 /WX /LD /MD
 LD_FLAGS = /DLL /FILEALIGN:512 /NOLOGO
 
 $(PLUGIN_NAME).dll: main.obj utils.obj main.res
