@@ -1,8 +1,9 @@
 #include <map>
 #include <string>
-#include "content.h"
 #include "utils.h"
 #include "fl_func.h"
+#include "Content.h"
+#include "Common.h"
 
 #define EXPORT __declspec(dllexport)
 
@@ -23,6 +24,25 @@ UINT CopyFidgetScript_Hook(Fixture &fixture, UINT maxBytes, LPCSTR fidgetScript)
     return content_strncpy(fixture.fidget, maxBytes, fidgetScript);
 }
 
+void ParseOverrides()
+{
+    INI_Reader reader;
+    reader.open("FixtureFidgetOverride.ini");
+
+    while (reader.read_header())
+    {
+        while (reader.read_value())
+        {
+            UINT gfNpc = CreateID(reader.get_value_string(0));
+            std::string fidgetScript(reader.get_value_string(1));
+
+            overrides.insert(std::map<UINT, std::string>::value_type(gfNpc, fidgetScript));
+        }
+    }
+
+    reader.close();
+}
+
 struct IDLL
 {
     virtual void HandleMessage(int, PVOID) { }
@@ -37,6 +57,8 @@ extern "C" EXPORT IDLL* CreateInstance(UINT controllerId, LPCSTR name, PVOID par
     DWORD content = (DWORD) GetModuleHandle("content.dll");
     if (!content)
         return NULL;
+
+    ParseOverrides();
 
     contentStrncpyAddr = content + CONTENT_STRNCPY_OFFSET;
 
