@@ -1,8 +1,8 @@
 # FixtureFidgetOverride
 Allows the fidget script of any `GfNpc` to be overwritten in Single Player only.
 This is principally useful for mods that provide custom fidget scripts while aiming to be compatible with vanilla clients when hosting a server.
-[Freelancer: HD Edition](https://github.com/FLHDE/freelancer-hd-edition) for instance is based on JFLP which gives all robot dealers a custom fidget script to resolve Spew warnings.
-However, JFLP servers instruct vanilla clients to load a fidget script which they do not have, thus causing them to crash (see https://github.com/FLHDE/freelancer-hd-edition/issues/266). Mods could stick to the vanilla fidget scripts in `mbases.ini` but use FixtureFidgetOverride to ensure all robot dealers have the custom fidget scripts in Single Player.
+[Freelancer: HD Edition](https://github.com/FLHDE/freelancer-hd-edition) for instance is based on JFLP which gives all robot traders a custom fidget script to resolve Spew warnings.
+However, JFLP servers instruct vanilla clients to load a fidget script which they do not have, thus causing them to crash (see https://github.com/FLHDE/freelancer-hd-edition/issues/266). Mods could stick to the vanilla fidget scripts in `mbases.ini` but use FixtureFidgetOverride to ensure all robot traders have the custom fidget scripts in Single Player.
 This prevents Spew warnings in Single Player while not causing vanilla clients to crash when hosting servers.
 
 ## Installation instructions
