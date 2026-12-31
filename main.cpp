@@ -48,7 +48,7 @@ struct IDLL
     virtual void HandleMessage(int, PVOID) { }
 };
 
-extern "C" EXPORT IDLL* CreateInstance(UINT controllerId, LPCSTR name, PVOID params)
+EXTERN_C EXPORT IDLL* CreateInstance(UINT controllerId, LPCSTR name, PVOID params)
 {
     #define CONTENT_STRNCPY_OFFSET (0x9F40)
     #define CONTENT_GET_FIDGET_SCRIPT_OFFSET (0xAC92)
@@ -68,7 +68,7 @@ extern "C" EXPORT IDLL* CreateInstance(UINT controllerId, LPCSTR name, PVOID par
     return new IDLL;
 }
 
-extern "C" EXPORT void DestroyInstance(IDLL* instance)
+EXTERN_C EXPORT void DestroyInstance(IDLL* instance)
 {
     if (instance)
         delete instance;
